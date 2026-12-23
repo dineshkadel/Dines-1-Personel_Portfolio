@@ -1,6 +1,6 @@
 export const portfolioData = {
   name: "Dinesh Kadel",
-  role: "Fullstack Developer",
+  role: "Fullstack Developer | Software Engineering Enthusiast | AI & ML Explorer",
   location: "Kathmandu, Bagmati Province, Nepal",
   email: "dineshkadel11@email.com",
   github: "https://github.com/dineshkadel",
