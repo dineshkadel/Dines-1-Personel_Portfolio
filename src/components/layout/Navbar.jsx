@@ -3,7 +3,7 @@ import { Link, NavLink } from 'react-router-dom';
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
@@ -11,14 +11,14 @@ const Navbar = () => {
       setScrolled(window.scrollY > 20);
     };
     
-    // Initialize theme from localStorage or system preference
+    // Initialize theme from localStorage (default to light mode)
     const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
-      setIsDark(false);
-      document.documentElement.classList.add('light');
-    } else {
+    if (savedTheme === 'dark') {
       setIsDark(true);
-      document.documentElement.classList.remove('light');
+      document.documentElement.classList.add('dark');
+    } else {
+      setIsDark(false);
+      document.documentElement.classList.remove('dark');
     }
 
     window.addEventListener('scroll', handleScroll);
@@ -40,10 +40,10 @@ const Navbar = () => {
     const newIsDark = !isDark;
     setIsDark(newIsDark);
     if (newIsDark) {
-      document.documentElement.classList.remove('light');
+      document.documentElement.classList.add('dark');
       localStorage.setItem('theme', 'dark');
     } else {
-      document.documentElement.classList.add('light');
+      document.documentElement.classList.remove('dark');
       localStorage.setItem('theme', 'light');
     }
   };
@@ -57,10 +57,12 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-4 transition-all duration-300 ${
-      scrolled || isOpen ? 'bg-bg/95 backdrop-blur-lg border-b border-sky/10 shadow-lg' : 'bg-transparent'
+    <nav className={`fixed top-3 left-3 right-3 z-50 max-w-[1200px] mx-auto px-5 py-2.5 rounded-[32px] border transition-all duration-300 ${
+      scrolled || isOpen
+        ? 'bg-bg/85 backdrop-blur-md border-text/15 shadow-lg'
+        : 'bg-bg/75 backdrop-blur-md border-text/10'
     }`}>
-      <div className="max-w-5xl mx-auto">
+      <div className="w-full">
         <div className="flex items-center justify-between">
           <Link 
             to="/" 

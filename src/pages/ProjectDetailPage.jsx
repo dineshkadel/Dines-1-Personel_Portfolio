@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { portfolioData } from '../data/portfolioData';
 import Reveal from '../components/ui/Reveal';
@@ -11,6 +12,12 @@ const ProjectDetailPage = () => {
     idx.toString() === id || 
     p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') === id
   );
+
+  const [activeImage, setActiveImage] = useState(project?.image || '');
+
+  useEffect(() => {
+    setActiveImage(project?.image || '');
+  }, [project]);
 
   if (!project) {
     return (
@@ -60,9 +67,9 @@ const ProjectDetailPage = () => {
               playsInline
               className="w-full h-full object-cover pt-8"
             />
-          ) : project.image ? (
+          ) : activeImage ? (
             <img
-              src={project.image}
+              src={activeImage}
               alt={project.name}
               className="w-full h-full object-cover pt-8"
             />
@@ -75,6 +82,30 @@ const ProjectDetailPage = () => {
             </div>
           )}
         </div>
+
+        {/* Thumbnail Gallery (when project has multiple screenshots) */}
+        {project.images && project.images.length > 1 && (
+          <div className="flex flex-wrap gap-3 mb-8">
+            {project.images.map((imgSrc, idx) => (
+              <button
+                key={imgSrc}
+                type="button"
+                onClick={() => setActiveImage(imgSrc)}
+                className={`relative w-28 aspect-video rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
+                  activeImage === imgSrc
+                    ? 'border-sky shadow-md scale-[1.03]'
+                    : 'border-sky/15 opacity-70 hover:opacity-100'
+                }`}
+              >
+                <img
+                  src={imgSrc}
+                  alt={`${project.name} screenshot ${idx + 1}`}
+                  className="w-full h-full object-cover"
+                />
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Project Header & Meta */}
         <div className="flex flex-wrap items-start justify-between gap-6 pb-6 mb-6 border-b border-sky/10">

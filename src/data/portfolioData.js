@@ -59,16 +59,35 @@ export const portfolioData = {
 
   projects: [
     {
-      name: "Learning Management System",
-      description: "Full-featured online store with course listings, Category management, JWT auth, and payment integration with ESewa. Built with the MERN stack.",
-      gradient: "from-cyan-900/30 to-blue-900/30",
-      iconColor: "text-sky",
-      icon: "fa-graduation-cap",
-      image: "",
+      name: "Restuarant Recommendation and Delivery Service",
+      description: "A web-based application for ordering restaurant food item and also receive the personalize restaurant recommedation and  make payments through integrated payment gateways.",
+      gradient: "from-emerald-900/30 to-teal-900/30",
+      iconColor: "text-green",
+      icon: "fa-house-user",
+      image: "/projects/restaurant/homepagescreen.png",
+      images: [
+        "/projects/restaurant/homepagescreen.png",
+        "/projects/restaurant/explorepage.png",
+        "/projects/restaurant/restaurantdashboard.png",
+        "/projects/restaurant/admindashborad.png"
+      ],
       video: "",
-      stack: ["React", "Node.js", "MongoDB", "Express"],
-      github: "https://github.com/dineshkadel/Learning_Management_System_",
+      stack: ['GO','PostgreSQL','TypeScript','React'],
+      github: "https://github.com/dineshkadel/Local_household_service_booking",
       demo: "#"
+    },
+    {
+      name: "Medical Image Classifier - CNN",
+      description: "A multi-modality medical image analysis app built with Python and TensorFlow, using EfficientNetB0 transfer learning to classify brain tumors, diabetic retinopathy, and bone fractures from scans.",
+      gradient: "from-rose-900/30 to-red-900/30",
+      iconColor: "text-sky",
+      icon: "fa-stethoscope",
+      image: "/projects/medical/analyzepagescreen.png",
+      images: ["/projects/medical/analyzepagescreen.png"],
+      video: "",
+      stack: ["Python", "TensorFlow", "EfficientNetB0", "CNN"],
+      github: "https://github.com/dineshkadel/medical_image_analyzer",
+      demo: null
     },
     {
       name: "Echo - Chat Application",
@@ -76,23 +95,15 @@ export const portfolioData = {
       gradient: "from-green-900/30 to-emerald-900/30",
       iconColor: "text-green",
       icon: "fa-comments",
-      image: "",
+      image: "/projects/echo/landingpagescreen.png",
+      images: [
+        "/projects/echo/landingpagescreen.png",
+        "/projects/echo/chatscreen.png"
+      ],
       video: "",
       stack: ["NextJS", "MongoDB", "Socket.io", "TypeScript"],
       github: "https://github.com/dineshkadel/Echo--A-Chatapp-",
       demo: "#"
-    },
-    {
-      name: "Task Manager API",
-      description: "RESTful API built with NestJS and TypeScript. Features JWT auth, CRUD operations, and role-based access control.",
-      gradient: "from-purple-900/30 to-indigo-900/30",
-      iconColor: "text-sky-light",
-      icon: "fa-list-check",
-      image: "",
-      video: "",
-      stack: ["NestJS", "TypeScript", "MongoDB", "TailwindCSS"],
-      github: "#",
-      demo: null
     },
     {
       name: "HomeCare Service",
@@ -100,7 +111,11 @@ export const portfolioData = {
       gradient: "from-emerald-900/30 to-teal-900/30",
       iconColor: "text-green",
       icon: "fa-house-user",
-      image: "",
+      image: "/projects/homecare/homepagehomecare.png",
+      images: [
+        "/projects/homecare/homepagehomecare.png",
+        "/projects/homecare/servicepage.png"
+      ],
       video: "",
       stack: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
       github: "https://github.com/dineshkadel/Local_household_service_booking",
@@ -116,6 +131,18 @@ export const portfolioData = {
       video: "",
       stack: ["HTML", "Tailwind CSS", "JavaScript", "PHP", "MySQL"],
       github: "https://github.com/dineshkadel/E_commerce-_website-About_-local-_mart",
+      demo: "#"
+    },
+    {
+      name: "Learning Management System",
+      description: "Full-featured online store with course listings, Category management, JWT auth, and payment integration with ESewa. Built with the MERN stack.",
+      gradient: "from-cyan-900/30 to-blue-900/30",
+      iconColor: "text-sky",
+      icon: "fa-graduation-cap",
+      image: "",
+      video: "",
+      stack: ["React", "Node.js", "MongoDB", "Express"],
+      github: "https://github.com/dineshkadel/Learning_Management_System_",
       demo: "#"
     }
   ],
