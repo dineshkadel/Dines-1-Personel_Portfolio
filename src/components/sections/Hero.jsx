@@ -1,21 +1,34 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import SkillSnow from '../ui/SkillSnow';
+
+const STACKS = [
+  ['MongoDB', 'Express', 'React', 'Node'],
+  ['Go', 'PostgreSQL', 'React', 'TypeScript'],
+  ['Next.js', 'TypeScript', 'Socket.io'],
+  ['Node', 'NestJS', 'PostgreSQL', 'Docker'],
+];
+
+const TITLE =
+  'text-[clamp(60px,10vw,136px)] leading-[0.88] tracking-[-0.045em] font-extrabold my-5';
+const GRID =
+  'relative w-[min(1200px,100%)] mx-auto grid md:grid-cols-[1.15fr_1fr] gap-12 md:gap-14 items-center';
+const INTRO =
+  'I build end-to-end web applications from clean REST APIs to polished UIs. Crafting projects with the MERN stack, Next.js and TypeScript.';
 
 const Hero = () => {
   const heroRef = useRef(null);
+  const stackRef = useRef(null);
+  const [stack, setStack] = useState(0);
 
   useEffect(() => {
     const h = heroRef.current;
     if (!h) return;
 
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let tx = 0;
-    let ty = 0;
-    let x = 0;
-    let y = 0;
-    let r = 0;
-    let tr = 0;
-    let raf = 0;
+    const buttons = h.querySelectorAll('.hero-btn');
+    let tx = 0, ty = 0, x = 0, y = 0, r = 0, tr = 0, raf = 0;
+    let overStack = false;
 
     const tick = () => {
       const k = calm ? 1 : 0.14;
@@ -33,11 +46,28 @@ const Hero = () => {
         h.style.setProperty('--rx', `${tr ? (0.5 - y / b.height) * 10 : 0}deg`);
       }
 
-      if (Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(tr - r) > 0.3) {
-        raf = requestAnimationFrame(tick);
-      } else {
-        raf = 0;
+      const moving = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(tr - r) > 0.3;
+      raf = moving ? requestAnimationFrame(tick) : 0;
+    };
+
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    const checkStack = (e) => {
+      const s = stackRef.current?.getBoundingClientRect();
+      const inside =
+        !!s &&
+        e.clientX >= s.left && e.clientX <= s.right &&
+        e.clientY >= s.top && e.clientY <= s.bottom;
+
+      if (inside && !overStack) {
+        setStack((prev) => {
+          const step = 1 + Math.floor(Math.random() * (STACKS.length - 1));
+          return (prev + step) % STACKS.length;
+        });
       }
+      overStack = inside;
     };
 
     const move = (e) => {
@@ -50,7 +80,7 @@ const Hero = () => {
       }
       tr = e.buttons ? 260 : 160;
 
-      h.querySelectorAll('.hero-btn').forEach((n) => {
+      buttons.forEach((n) => {
         const q = n.getBoundingClientRect();
         const dx = e.clientX - q.left - q.width / 2;
         const dy = e.clientY - q.top - q.height / 2;
@@ -59,16 +89,18 @@ const Hero = () => {
         n.style.setProperty('--ty', `${near ? dy * 0.18 : 0}px`);
       });
 
-      if (!raf) raf = requestAnimationFrame(tick);
+      checkStack(e);
+      schedule();
     };
 
     const leave = () => {
       tr = 0;
-      h.querySelectorAll('.hero-btn').forEach((n) => {
+      overStack = false;
+      buttons.forEach((n) => {
         n.style.setProperty('--tx', '0px');
         n.style.setProperty('--ty', '0px');
       });
-      if (!raf) raf = requestAnimationFrame(tick);
+      schedule();
     };
 
     const events = ['pointermove', 'pointerdown', 'pointerup'];
@@ -82,6 +114,7 @@ const Hero = () => {
       seen = false;
     }
 
+    const skipEvents = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
     let introTimer = 0;
     const done = () => {
       h.classList.remove('hero-intro');
@@ -95,29 +128,30 @@ const Hero = () => {
     if (!seen && !calm) {
       h.classList.add('hero-intro');
       introTimer = window.setTimeout(done, 2000);
-      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((t) =>
+      skipEvents.forEach((t) =>
         window.addEventListener(t, done, { once: true, passive: true })
       );
     }
 
     return () => {
-      if (raf) cancelAnimationFrame(raf);
-      if (introTimer) clearTimeout(introTimer);
+      cancelAnimationFrame(raf);
+      clearTimeout(introTimer);
       events.forEach((t) => h.removeEventListener(t, move));
       h.removeEventListener('pointerleave', leave);
+      skipEvents.forEach((t) => window.removeEventListener(t, done));
     };
   }, []);
 
   return (
     <section id="hero" ref={heroRef} className="hero-root">
-      {/* Normal UI Layer */}
+      {/* Normal UI layer */}
       <div className="hero-scene hero-ui">
-        <div className="w-[min(1200px,100%)] mx-auto grid md:grid-cols-[1.15fr_1fr] gap-12 md:gap-14 items-center">
+        <div className={GRID}>
           <div>
             <p className="font-mono text-sm text-sky min-h-[1.6em]">
               Available for internships and collaborations
             </p>
-            <h1 className="text-[clamp(60px,10vw,136px)] leading-[0.88] tracking-[-0.045em] font-extrabold my-5 text-text">
+            <h1 className={`${TITLE} text-text`}>
               Dinesh
               <br />
               Kadel
@@ -125,15 +159,9 @@ const Hero = () => {
             <p className="font-mono text-sm text-muted min-h-[1.6em]">
               Fullstack developer, BCA student at TU
             </p>
-            <p className="text-muted max-w-[30em] mt-3 leading-relaxed">
-              I build end-to-end web applications from clean REST APIs to polished UIs.
-              Crafting projects with the MERN stack, Next.js and TypeScript.
-            </p>
+            <p className="text-muted max-w-[30em] mt-3 leading-relaxed">{INTRO}</p>
             <div className="flex flex-wrap gap-3.5 mt-8">
-              <Link
-                to="/projects"
-                className="hero-btn bg-sky text-white hover:opacity-90"
-              >
+              <Link to="/projects" className="hero-btn bg-sky text-white hover:opacity-90">
                 View my work
               </Link>
               <a
@@ -144,54 +172,39 @@ const Hero = () => {
               >
                 View CV
               </a>
-              <Link
-                to="/contact"
-                className="hero-btn text-text hover:bg-sky/10"
-              >
+              <Link to="/contact" className="hero-btn text-text hover:bg-sky/10">
                 Get in touch
               </Link>
             </div>
           </div>
 
           <figure className="hero-photo">
-            <img
-              src="/dinesh.jpg"
-              alt="Dinesh Kadel"
-              className="shadow-xl"
-            />
+            <img src="/dinesh.jpg" alt="Dinesh Kadel" className="shadow-xl" />
           </figure>
         </div>
       </div>
 
-      {/* X-Ray Blueprint Layer */}
+      {/* X-ray layer: revealed around the cursor */}
       <div className="hero-scene hero-xray" aria-hidden="true">
-        <div className="w-[min(1200px,100%)] mx-auto grid md:grid-cols-[1.15fr_1fr] gap-12 md:gap-14 items-center">
+        <SkillSnow />
+        <div className={GRID}>
           <div>
             <p className="font-mono text-sm text-white min-h-[1.6em]">
               GET /api/developer → 200
             </p>
-            <h1 className="text-[clamp(60px,10vw,136px)] leading-[0.88] tracking-[-0.045em] font-extrabold my-5">
+            <h1 className={TITLE}>
               Dinesh
               <br />
               Kadel
             </h1>
-            <p className="font-mono text-sm text-[#ffe4e6] min-h-[1.6em]">
-              const stack = ["MongoDB","Express","React","Node"]
+            <p ref={stackRef} className="font-mono text-sm text-[#ffe4e6] min-h-[1.6em]">
+              const stack = {JSON.stringify(STACKS[stack])}
             </p>
-            <p className="text-[#ffe4e6] max-w-[30em] mt-3 leading-relaxed">
-              I build end-to-end web applications from clean REST APIs to polished UIs.
-              Crafting projects with the MERN stack, Next.js and TypeScript.
-            </p>
+            <p className="text-[#ffe4e6] max-w-[30em] mt-3 leading-relaxed">{INTRO}</p>
             <div className="flex flex-wrap gap-3.5 mt-8">
-              <span className="hero-btn bg-white text-[#6b141a]">
-                View my work
-              </span>
-              <span className="hero-btn border-white text-white">
-                View CV
-              </span>
-              <span className="hero-btn border-white text-white">
-                Get in touch
-              </span>
+              <span className="hero-btn bg-white text-[#6b141a]">View my work</span>
+              <span className="hero-btn border-white text-white">View CV</span>
+              <span className="hero-btn border-white text-white">Get in touch</span>
             </div>
           </div>
 
